@@ -6,7 +6,6 @@ En esta practica vamos a realizar un sistema basado en un microcontrolador que s
 * Protoboard
 * ATmega 328p
 * Potenciometro
-* Push Button
 * Bocina
 
 ### Objetivo
@@ -17,19 +16,17 @@ La practica funcionara de la siguiente manera:
 
 a. Se agregaran al sistema las notas que sean necesarias para reproducir cada una de las melodías que se eligieron.
 
-b. Con la ayuda de 3 push buttons se seleccionara la melodía que se desea reproducir.
+b. Teniendo la lista de notas y sus tiempos se procedará a modificar dichos tiempos de cada nota para modificar la velocidad de la canción.
 
-c. Cada melodía tiene una duración aproximada de 20 segundos y regresar al inicio del programa para seleccionar la nueva canción.
+c. Cada melodía se refiere directamente de la anterior realizando un loop donde la de mayor tiempo es la primera en sonar y la más rápida la última.
 
 Las frecuencias de las notas principales que utilizaremos se muestran en la siguiente imagen:
 ![image](https://user-images.githubusercontent.com/99905630/166972799-8a1a6faf-c193-4f48-ad4d-9472eee95b8d.png)
 
 Donde la nota C4 será nuestra referencia (263.63Hz) para la creación de las notas.
 
-Las canciones que escogimos para reproducir son las siguientes:
+La canción que escogimos para reproducir es la siguiente:
 1. El tema de star wars.
-2. La marcha imperial de star wars.
-3. La pantera rosa.
 
 ## Esquemático de conexiones de AVR en Arduino UNO
 ![image](https://user-images.githubusercontent.com/99905630/155586695-a47be783-c3dd-45a1-82a0-439ecc0c0e7e.png)
@@ -41,14 +38,14 @@ Las canciones que escogimos para reproducir son las siguientes:
 
 
 ### Preguntas y resultado
-2. ¿Cuántos timer hicieron falta para una buena reproducción de la melodía?
+1. ¿Cómo se definen los elementos que determinan las 3 diferentes velocidades de reproducción de melodía?
 
-Prácticamente utilizamos 1 por cada nota que se quería tocar para seguir con la secuencia de la canción que se quería reproducir. Hicimos una llamada a la interrupción por cada nota con su respectivo delay para darle duración a la nota como si se estuviera tocando en un piano.
+   Cada velocidad está definida por un tiempo de respuesta al que denominamos pausa, se cambia dicho valor de pausa para poder incrementar o decrementar la velocidad de la melodía.
 
-3. Menciona algún otro problema presentado y la forma de solucionarlo
+2. Presenta el diagrama de flujo del programa desarrollado
 
-El principal problema que se presenta es que las canciones no se escuchan del todo afinadas ya que los periodos que se utilizaron en algunos casos contaban con punto decimal, y nosotros redondeamos la cifra por lo que la canción no se escucha muy afinada y en ocasiones casi no se percibe que hay un cambio de nota.
+![image](https://user-images.githubusercontent.com/99905630/168175284-a46d08a6-108b-44a8-95b7-a58bdeb28831.png)
 
 ### Video
 
-https://youtu.be/eVmyrHAZ6SY 
+https://youtu.be/JfPk4ujvtHg
